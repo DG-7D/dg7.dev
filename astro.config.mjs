@@ -7,9 +7,12 @@ import robotsTxt from "astro-robots-txt";
 
 import satteriHastUnwrapImages from "@/utils/satteri-hast-unwrap-images";
 
+import cloudflare from "@astrojs/cloudflare";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://dg7.dev/",
+
   markdown: {
     shikiConfig: {
       theme: "dark-plus",
@@ -21,15 +24,20 @@ export default defineConfig({
       ]
     }),
   },
+
   integrations: [
     mdx(),
     sitemap(),
     robotsTxt(),
   ],
+
   prefetch: {
     prefetchAll: true,
   },
+
   experimental: {
     incrementalBuild: true,
   },
+
+  adapter: cloudflare(),
 });

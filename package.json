@@ -6,9 +6,12 @@
     "dev": "bun x --bun astro dev --host",
     "build": "bun x --bun astro build",
     "preview": "bun x --bun astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "generate-types": "cf workers types",
+    "deploy": "cf deploy"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/mdx": "8.2.0",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.8",
@@ -18,7 +21,9 @@
     "fetch-site-metadata": "^0.2.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@types/bun": "^1.4.5",
+    "cf": "^1.1.0",
     "sass-embedded": "^1.109.0"
   }
 }
