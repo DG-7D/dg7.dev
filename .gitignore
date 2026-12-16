@@ -19,3 +19,9 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# cloudflare / wrangler files
+.wrangler/
+.cloudflare/
+.dev.vars*
+!.dev.vars.example
