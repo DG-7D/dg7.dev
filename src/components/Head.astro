@@ -1,6 +1,8 @@
 ---
 import { SEO } from "astro-seo";
+import { WORKERS_CI_BRANCH } from "astro:env/server";
 const siteName = "あづみのメモ帳";
+const isPreview = WORKERS_CI_BRANCH !== "main";
 
 interface Props {
     title: string;
@@ -23,6 +25,8 @@ interface Props {
         titleDefault={siteName}
         description={Astro.props.description}
         charset="UTF-8"
+        noindex={isPreview}
+        nofollow={isPreview}
         openGraph={{
             basic: {
                 title: Astro.props.title == "" ? siteName : Astro.props.title,
