@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 
 import mdx from "@astrojs/mdx";
@@ -28,6 +28,15 @@ export default defineConfig({
   ],
   prefetch: {
     prefetchAll: true,
+  },
+  env: {
+    schema: {
+      WORKERS_CI_BRANCH: envField.string({
+        context: "server",
+        access: "public",
+        optional: true,
+      }),
+    },
   },
   experimental: {
     incrementalBuild: true,
