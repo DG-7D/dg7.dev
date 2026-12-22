@@ -45,6 +45,7 @@ const lastUpdateString = (() => {
     }
     return undefined;
 })();
+const isOutdated = Temporal.ZonedDateTime.compare(Temporal.Now.zonedDateTimeISO(), (lastUpdate ?? publish).add({ months: 6 })) > 0;
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
@@ -58,6 +59,13 @@ const lastUpdateString = (() => {
             )
         }
     </div>
+    {
+        isOutdated && (
+            <div>
+                ⚠️ この記事は最終更新から半年以上経過しています。内容が古くなっている可能性がありますのでご注意ください。
+            </div>
+        )
+    }
     <Content components={{ a: A, img: Img, table: Table, Tweet: Tweet, OGPCard: OGPCard }} />
 </BaseLayout>
 <style>
