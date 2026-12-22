@@ -44,7 +44,7 @@ function toTweetUrl(tweet: z.infer<typeof tweetScheme>) {
     return "https://twitter.com/" + tweet.user.screen_name + "/status/" + tweet.id_str;
 }
 
-Astro.logger.info(`[Tweet] ${Astro.props.id}`);
+// Astro.logger.info(`[Tweet] ${Astro.props.id}`);
 
 const urlSearchParams = new URLSearchParams({
     id: Astro.props.id,

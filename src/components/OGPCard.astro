@@ -7,29 +7,31 @@ interface Props {
     url: string;
 }
 
-// console.log("OGPCard: " + Astro.props.url);
+// Astro.logger.info(`[OGPCard] ${Astro.props.url}`);
 
 const url = new URL(Astro.props.url);
-fetch(url, { method: "HEAD" }).then(response => {
+await fetch(url, { method: "HEAD" }).then(response => {
     if (response.status == 404) {
-        throw new Error(`[${response.status}] ${url.toString()}`);
+        throw new Error(`OGPCard: Not found: ${url.toString()}`);
     }
 });
 const metadata = await (async () => {
     try {
-        const metadata = await fetchSiteMetadata(url, { suppressAdditionalRequest: true });
-        await Bun.write(`./src/content/ogp-cache/${Bun.hash(Astro.props.url)}.json`, JSON.stringify({ url: Astro.props.url, ...metadata }));
-        return metadata;
+        return await fetchSiteMetadata(url, { suppressAdditionalRequest: true }).catch(error => {
+            throw new Error(`OGPCard: Failed to fetch (${error.message}): ${Astro.props.url}`);
+        });
     } catch (error) {
+        Astro.logger.warn((error as Error).message);
         const cachedMetadata = (await getCollection("ogp-cache", metadata => metadata.data.url === Astro.props.url)).at(0)?.data;
         if (cachedMetadata) {
             return cachedMetadata;
         } else {
-            console.error(error);
-            throw new Error(`OGPCard: Failed to fetch and no cache found: ${Astro.props.url}`);
+            throw new Error(`OGPCard: No cache found: ${Astro.props.url}`);
         }
     }
 })();
+
+await Bun.write(`./src/content/ogp-cache/${Bun.hash(Astro.props.url)}.json`, JSON.stringify({ url: Astro.props.url, ...metadata }));
 
 metadata.image && (metadata.image.alt ??= "");
 ---
