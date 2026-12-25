@@ -4,16 +4,13 @@ import { getCollection } from "astro:content";
 import Center from "./Center.astro";
 import TwitterIcon from "./TwitterIcon.astro";
 import { isoStringToJSTDateTime, toJpDateTimeString } from "@/utils/Date.mjs";
+import { generateSearchParams } from "./tweet.70198ef24afe05adbecf.ts";
 import { tweetScheme } from "./tweet.z.ts";
 
 interface Props {
     id: string;
     hideMedia?: boolean;
     hideThread?: boolean;
-}
-
-function generateToken() {
-    return (Math.random() * 1000).toFixed();
 }
 
 function textToHtml(tweet: z.infer<typeof tweetScheme>, removeFirstMention = false, removeMediaUrl = false) {
@@ -46,14 +43,10 @@ function toTweetUrl(tweet: z.infer<typeof tweetScheme>) {
 
 // Astro.logger.info(`[Tweet] ${Astro.props.id}`);
 
-const urlSearchParams = new URLSearchParams({
-    id: Astro.props.id,
-    token: generateToken(),
-});
+const urlSearchParams = generateSearchParams(Astro.props.id);
 const url = new URL("https://cdn.syndication.twimg.com/tweet-result?" + urlSearchParams.toString());
 const tweet = tweetScheme.parse(await (async ()=>{ 
     try {
-        // FIXME: 蹴られないようにする
         return await fetch(url, { headers: { origin: "https://platform.twitter.com" } }).then(response => {
             if (!response.ok) {
                 throw new Error(`Tweet: Failed to fetch (${response.status}): ${Astro.props.id}`);
